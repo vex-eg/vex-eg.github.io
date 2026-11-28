@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <script>document.documentElement.style.visibility="hidden"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VEX — CHECKOUT</title>
+  <meta name="theme-color" content="#050505">
+  
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/shop.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='13' font-weight='bold' fill='%23EFECE6' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="checkout">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="/" aria-label="VEX">
+      <span class="nav__word chrome" data-brand>VEX</span>
+      <span class="nav__line" data-lockup>PROPERTY OF VEX ©</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/shop/">Shop</a>
+      <a class="nav__cart" href="/cart/">Cart <span class="nav__count" data-cart-count hidden>0</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>DROP 01</p>
+      <h1 class="page-title chrome">CHECKOUT</h1>
+    </div>
+
+    <div class="checkout">
+      <form data-form novalidate>
+        <p class="form-msg" data-form-msg hidden></p>
+        <p class="form-msg" data-closed hidden></p>
+
+        <div class="form-section">
+          <h2 class="form-section__title"><b>1</b> Who we're delivering to</h2>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            <p class="field__error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+            <p class="field__error"></p>
+          </div>
+          <div class="field">
+            <label for="governorate">Governorate</label>
+            <select id="governorate" name="governorate" data-governorate required></select>
+            <p class="field__error"></p>
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Street, building number, floor, apartment, and a landmark" required></textarea>
+            <p class="field__error"></p>
+          </div>
+          <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Size question, delivery timing, anything we should know"></textarea>
+            <p class="field__error"></p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2 class="form-section__title"><b>2</b> How you want to pay</h2>
+          <div class="pay">
+            <label class="pay__opt">
+              <input type="radio" name="payment" value="cod" checked>
+              <span>
+                <span class="pay__name">Cash on delivery</span>
+                <p class="pay__desc"></p>
+              </span>
+            </label>
+            <label class="pay__opt">
+              <input type="radio" name="payment" value="instapay">
+              <span>
+                <span class="pay__name">InstaPay</span>
+                <p class="pay__desc"></p>
+              </span>
+            </label>
+            <label class="pay__opt">
+              <input type="radio" name="payment" value="whatsapp">
+              <span>
+                <span class="pay__name">WhatsApp</span>
+                <p class="pay__desc"></p>
+              </span>
+            </label>
+          </div>
+          <p class="field__error" data-payment-error></p>
+        </div>
+
+        <button class="btn btn--wide" type="submit" data-place>Place order</button>
+        <p class="summary__note" style="margin-top:14px">No card needed. We confirm every order on WhatsApp before it ships.</p>
+      </form>
+
+      <aside class="summary">
+        <div class="summary__row"><span>Items</span><span data-count>0</span></div>
+        <div class="mini" data-mini></div>
+        <div class="summary__row"><span>Subtotal</span><span data-subtotal>0 EGP</span></div>
+        <div class="summary__row"><span>Delivery</span><span>Confirmed on WhatsApp</span></div>
+        <div class="summary__row summary__row--total"><span>Total</span><span data-total>0 EGP</span></div>
+        <p class="summary__note" data-note></p>
+        <p class="summary__note"><a href="/cart/" style="text-decoration:underline;text-underline-offset:3px">Edit cart</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-lockup>PROPERTY OF VEX ©</span>
+    <a data-ig href="https://www.instagram.com/vex_eg1" target="_blank" rel="noopener">@vex_eg1</a>
+    <span>© 2026 VEX — CAIRO</span>
+  </footer>
+
+  <script src="/js/shop.js?v=5"></script>
+</body>
+</html>

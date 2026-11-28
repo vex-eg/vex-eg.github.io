@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <script>document.documentElement.style.visibility="hidden"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VEX — ORDER</title>
+  <meta name="theme-color" content="#050505">
+  
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/shop.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='13' font-weight='bold' fill='%23EFECE6' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="order">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="/" aria-label="VEX">
+      <span class="nav__word chrome" data-brand>VEX</span>
+      <span class="nav__line" data-lockup>PROPERTY OF VEX ©</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/shop/">Shop</a>
+      <a class="nav__cart" href="/cart/">Cart <span class="nav__count" data-cart-count hidden>0</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="done" data-done>
+      <div class="done__tick" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#EFECE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="eyebrow" style="justify-content:center"><span class="eyebrow__mark" aria-hidden="true"></span>ORDER IN</p>
+      <h1 class="page-title chrome" style="margin-top:10px">YOU'RE IN</h1>
+      <p class="lede" style="margin:14px auto 0;max-width:38ch">We got your order. We'll message you on WhatsApp to confirm the size, the address and the delivery.</p>
+      <p class="done__code" data-code>VEX-XXXXXX</p>
+
+      <div class="done__card">
+        <div class="done__row"><span>Name</span><b data-name>—</b></div>
+        <div class="done__row"><span>WhatsApp</span><b data-phone>—</b></div>
+        <div class="done__row"><span>Governorate</span><b data-gov>—</b></div>
+        <div class="done__row"><span>Address</span><b data-address>—</b></div>
+        <div class="done__row"><span>Payment</span><b data-payment>—</b></div>
+        <div data-items></div>
+        <div class="done__row"><span>Total</span><b data-total>—</b></div>
+      </div>
+
+      <div class="done__actions">
+        <a class="btn" href="/shop/">Back to shop</a>
+        <a class="btn btn--ghost" href="/">VEX</a>
+      </div>
+      <p class="pdp__note" style="margin-top:22px">Keep this code: <b data-code-2>—</b></p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-lockup>PROPERTY OF VEX ©</span>
+    <a data-ig href="https://www.instagram.com/vex_eg1" target="_blank" rel="noopener">@vex_eg1</a>
+    <span>© 2026 VEX — CAIRO</span>
+  </footer>
+
+  <script src="/js/shop.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <script>document.documentElement.style.visibility="hidden"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VEX — SHOP</title>
+  <meta name="description" content="VEX — made in Cairo. Limited run, never restocked.">
+  <meta name="theme-color" content="#050505">
+  
+  <link rel="preload" href="/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <style>
+    /* ---- entry screen: critical style, self-contained (renders right even if the stylesheet never lands) ---- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; background: #050505; color: #efece6; -webkit-text-size-adjust: 100%; }
+    body { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: clip; }
+    body.splash-lock { overflow: hidden; height: 100dvh; }
+    [hidden] { display: none !important; }
+    img { max-width: 100%; height: auto; display: block; }
+    .store { overflow-x: clip; max-width: 100vw; }
+
+    .splash {
+      position: fixed; inset: 0; z-index: 60;
+      display: grid; grid-template-rows: auto 1fr auto;
+      height: 100dvh; overflow: hidden;
+      padding: calc(env(safe-area-inset-top, 0px) + 30px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
+      background: #050505; color: #efece6; text-align: center;
+      transition: opacity 0.42s cubic-bezier(0.33, 0.6, 0.25, 1), transform 0.42s cubic-bezier(0.33, 0.6, 0.25, 1), filter 0.42s ease;
+    }
+    .splash[data-leaving="true"] { opacity: 0; transform: scale(1.055); filter: blur(1.5px); pointer-events: none; }
+
+    /* one slow push-in, settles, never visibly loops */
+    .splash__tex {
+      position: absolute; inset: -7%;
+      background: #050505 url("/img/splash-liquid.webp") center 46% / cover no-repeat;
+      filter: blur(2px) brightness(0.8) contrast(1.02);
+      transform: scale(1.05);
+      animation: texPush 16s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      will-change: transform;
+    }
+    @keyframes texPush {
+      from { transform: scale(1.05) translate3d(0, 0.4%, 0); }
+      to   { transform: scale(1.135) translate3d(0, -0.9%, 0); }
+    }
+
+    /* grain that only just moves */
+    .splash__grain {
+      position: absolute; inset: -10%; pointer-events: none; opacity: 0.07; mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainDrift 34s ease-in-out infinite;
+    }
+    @keyframes grainDrift {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(-1.4%, 1.1%, 0); }
+    }
+
+    .splash__shade {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(64% 42% at 50% 47%, rgba(5,5,5,0.30) 0%, rgba(5,5,5,0.56) 55%, rgba(5,5,5,0.9) 100%),
+        linear-gradient(180deg, rgba(5,5,5,0.64) 0%, rgba(5,5,5,0.12) 20%, rgba(5,5,5,0.12) 76%, rgba(5,5,5,0.68) 100%);
+    }
+
+    .splash__glow {
+      position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+      background: radial-gradient(56% 30% at 50% 47%, rgba(239,236,230,0.13) 0%, rgba(239,236,230,0.04) 44%, transparent 72%);
+      animation: glowIn 1.8s ease-out both;
+    }
+    @keyframes glowIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .splash__top { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    .splash__mark {
+      font-family: "Oswald", "Archivo", sans-serif;
+      font-size: clamp(22px, 6.4vw, 34px); font-weight: 700; line-height: 1;
+      letter-spacing: 0.32em; text-indent: 0.32em;
+      background-image: linear-gradient(178deg, #ffffff 0%, #f2efe9 15%, #cfcac2 32%, #98938c 47%, #e9e5dd 57%, #c2bdb5 71%, #ece8e0 87%, #fdfbf7 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    }
+    .splash__lockup { font-size: 8px; letter-spacing: 0.44em; text-indent: 0.44em; text-transform: uppercase; color: rgba(239,236,230,0.34); }
+
+    .splash__mid { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 5vh, 40px); padding-bottom: 3vh; }
+
+    .splash__enter {
+      position: relative; display: inline-block; padding: 0; border: 0; background: none;
+      font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate;
+    }
+    .splash__enter::before {
+      content: ""; position: absolute; inset: -30% -22%; z-index: -1; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(239,236,230,0.16), transparent 70%);
+      opacity: 0; transition: opacity 0.28s ease;
+    }
+    .splash__enter-word {
+      display: block; font-family: "Oswald", "Archivo", sans-serif;
+      font-size: clamp(60px, 20vw, 152px); font-weight: 700; line-height: 0.86; letter-spacing: 0.02em;
+      background-image: linear-gradient(100deg, #4a4640 0%, #8d8880 7%, #ffffff 14%, #6b655e 22%, #cfc9c0 30%, #ffffff 38%, #55504a 46%, #b8b2a9 55%, #ffffff 64%, #5d5852 72%, #ded8cf 82%, #6b655e 92%, #b9b3aa 100%);
+      background-size: 200% 100%; background-position: 92% 0;
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+      animation: enterPass 1.35s cubic-bezier(0.33, 0.6, 0.25, 1) 0.28s 1 both;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.72));
+      will-change: background-position;
+    }
+    /* one light pass over the chrome as the page settles, then it stays */
+    @keyframes enterPass {
+      from { background-position: 4% 0; }
+      to   { background-position: 92% 0; }
+    }
+    .splash__enter:active::before { opacity: 1; }
+    .splash__enter:active .splash__enter-word { transform: scale(0.975); filter: brightness(1.16) drop-shadow(0 8px 30px rgba(0,0,0,0.72)); }
+    .splash__enter:focus-visible { outline: none; }
+    .splash__enter:focus-visible .splash__enter-word { filter: brightness(1.16) drop-shadow(0 0 18px rgba(239,236,230,0.32)); }
+
+    .splash__ig { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; color: rgba(239,236,230,0.58); transition: color 0.25s ease, transform 0.25s ease; }
+    .splash__ig:hover, .splash__ig:focus-visible { color: #efece6; transform: translateY(-1px); outline: none; }
+    .splash__ig svg { width: 19px; height: 19px; }
+
+    .splash__foot { position: relative; z-index: 1; font-size: 8px; letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase; color: rgba(239,236,230,0.30); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash__tex, .splash__grain, .splash__glow, .splash__enter-word { animation: none !important; }
+      .splash { transition-duration: 0.01ms; }
+    }
+  </style>
+  <noscript><style>.splash { display: none !important; } .store { opacity: 1 !important; }</style></noscript>
+  <link rel="stylesheet" href="/css/shop.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='14' font-weight='bold' fill='%23EFECE6' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="shop" class="splash-lock">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- entry screen -->
+  <div class="splash" data-gate>
+    <div class="splash__tex" aria-hidden="true"></div>
+    <div class="splash__grain" aria-hidden="true"></div>
+    <div class="splash__shade" aria-hidden="true"></div>
+    <div class="splash__glow" aria-hidden="true"></div>
+
+    <div class="splash__top">
+      <span class="splash__mark" data-brand>VEX</span>
+      <span class="splash__lockup" data-lockup>PROPERTY OF VEX ©</span>
+    </div>
+
+    <div class="splash__mid">
+      <button class="splash__enter" type="button" data-enter aria-label="Enter the VEX shop">
+        <span class="splash__enter-word">ENTER</span>
+      </button>
+      <a class="splash__ig" href="https://www.instagram.com/vex_eg1" target="_blank" rel="noopener" aria-label="VEX on Instagram (@vex_eg1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5.2"/>
+          <circle cx="12" cy="12" r="4.1"/>
+          <circle cx="17.3" cy="6.7" r="1.05" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="splash__foot">© 2026 VEX — CAIRO</p>
+  </div>
+
+  <!-- store -->
+  <div class="store" data-store hidden>
+    <div class="topbar">
+      <header class="nav">
+        <a class="nav__brand" href="/" aria-label="VEX">
+          <span class="nav__word chrome" data-brand>VEX</span>
+          <span class="nav__line" data-lockup>PROPERTY OF VEX ©</span>
+        </a>
+        <nav class="nav__links">
+          <a href="/shop/">Shop</a>
+          <a class="nav__cart" href="/cart/">Cart <span class="nav__count" data-cart-count hidden>0</span></a>
+        </nav>
+      </header>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Drop 01 — Made in Cairo</span><i></i><span>Cash on delivery</span><i></i><span>Delivery across Egypt</span><i></i><span>Limited run — never restocked</span><i></i>
+          <span>Drop 01 — Made in Cairo</span><i></i><span>Cash on delivery</span><i></i><span>Delivery across Egypt</span><i></i><span>Limited run — never restocked</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="shop-head">
+        <div class="wrap">
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span><span id="intro">DROP 01 — LIMITED RUN</span><span class="eyebrow__sep">/</span><span data-sub>CAIRO</span></p>
+          <h1 class="display">SHOP</h1>
+          <div class="shop-head__meta">
+            <span data-count-line>One piece. Limited run.</span>
+            <span>Made in Cairo</span>
+          </div>
+          <p class="form-msg" data-closed hidden style="margin-top:18px"></p>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="shop-body">
+          <div class="grid" data-grid></div>
+          <aside class="shop-side">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>THE PIECE</p>
+            <p class="shop-side__text" data-side-text>Cut and sewn in Cairo in a limited run. Chrome VEX lockup across the chest, property of VEX © on the back.</p>
+            <ul class="shop-side__list">
+              <li data-side-sizes>Sizes S / M / L / XL</li>
+              <li data-side-price>500 EGP — cash on delivery</li>
+            </ul>
+            <a class="quiet-link" data-ig href="https://www.instagram.com/vex_eg1" target="_blank" rel="noopener">@vex_eg1</a>
+          </aside>
+        </div>
+        <p class="shop-note" id="note" style="padding:26px 0 76px"></p>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span data-lockup>PROPERTY OF VEX ©</span>
+      <a data-ig href="https://www.instagram.com/vex_eg1" target="_blank" rel="noopener">@vex_eg1</a>
+      <span>© 2026 VEX — CAIRO</span>
+    </footer>
+  </div>
+
+  <script src="/js/shop.js?v=5"></script>
+</body>
+</html>
