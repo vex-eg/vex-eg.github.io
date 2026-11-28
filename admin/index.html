@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VEX — لوحة التحكم</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#070707;color:#efece6;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:80px}
+.hidden{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#111;border:1px solid #2a2a2a;border-radius:10px;padding:12px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;color:#9a968f;margin:12px 0 4px}
+.btn{background:#efece6;color:#070707;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.line{background:transparent;color:#efece6;border:1px solid #3a3a3a}
+.btn.red{background:#3a0f0f;color:#ffb4b4}
+.btn.sm{padding:8px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#101010;border:1px solid #232323;border-radius:16px;padding:16px;margin:12px 0}
+.login .card{width:100%;max-width:380px}
+.mark{font-family:Impact,Arial Black,sans-serif;letter-spacing:.2em;font-size:28px;text-align:center;margin-bottom:8px}
+.err{color:#ff8a8a;font-size:14px;min-height:20px;margin:8px 0 0}
+.top{position:sticky;top:0;z-index:5;background:#070707;border-bottom:1px solid #1d1d1d;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.top b{letter-spacing:.2em;font-size:18px}
+.wrap{padding:0 14px;max-width:760px;margin:0 auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0c0c0c;border-top:1px solid #222;display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;padding:12px 2px;color:#8a867f;font-size:13px;position:relative}
+.tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 2px 0 #efece6}
+.pill{display:inline-block;background:#efece6;color:#000;border-radius:99px;font-size:11px;padding:0 6px;margin-inline-start:3px;font-weight:700}
+h2{font-size:17px;margin:18px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.mode{display:flex;gap:8px}
+.mode button{flex:1;padding:16px 8px;border-radius:12px;border:1px solid #333;background:#111;font-weight:700}
+.mode button.on{background:#efece6;color:#000;border-color:#efece6}
+.muted{color:#8a867f;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#101010;border:1px solid #232323;border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:#222;margin-inline-start:6px}
+.badge.new{background:#4a3b00;color:#ffd96b}.badge.confirmed{background:#0f2f4a;color:#8cc8ff}.badge.shipped{background:#2a1f45;color:#c9b3ff}.badge.delivered{background:#0f3a1e;color:#8ff0ad}.badge.cancelled{background:#3a1010;color:#ff9a9a}
+.item{border-bottom:1px solid #1f1f1f;padding:10px 0}
+.item:last-child{border:0}
+a{color:#9fd0ff}
+.ph{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.ph div{position:relative;flex:0 0 auto}
+.ph img{width:84px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #2a2a2a;background:#111}
+.ph button{position:absolute;top:2px;left:2px;background:#000c;color:#fff;border:0;border-radius:99px;width:26px;height:26px}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#efece6;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;z-index:20}
+.sheet{position:fixed;inset:0;background:#070707;overflow:auto;z-index:10;padding:0 14px 40px}
+.pimg{width:56px;height:68px;object-fit:cover;border-radius:8px;background:#111;border:1px solid #222}
+.inline{display:flex;gap:10px;align-items:center}
+.inline>div{flex:1}
+</style>
+</head>
+<body>
+
+<div class="login hidden" id="loginView">
+  <form class="card" id="loginForm">
+    <div class="mark">VEX</div>
+    <div class="muted" style="text-align:center">لوحة التحكم</div>
+    <label for="em">الإيميل</label>
+    <input id="em" type="email" autocomplete="username" dir="ltr" required>
+    <label for="pw">الباسورد</label>
+    <input id="pw" type="password" autocomplete="current-password" dir="ltr" required>
+    <p class="err" id="loginErr"></p>
+    <button class="btn" style="width:100%;margin-top:8px" type="submit">دخول</button>
+  </form>
+</div>
+
+<div id="appView" class="hidden">
+  <div class="top"><b>VEX</b><button class="btn line sm" id="logout">خروج</button></div>
+  <div class="wrap">
+
+    <section data-pane="home">
+      <h2>المتجر</h2>
+      <div class="card">
+        <div class="mode" id="modeBtns">
+          <button data-mode="coming_soon">قريباً</button>
+          <button data-mode="store">المتجر مفتوح</button>
+        </div>
+        <p class="muted" id="modeNote"></p>
+      </div>
+      <h2>ميعاد الافتتاح</h2>
+      <div class="card">
+        <div id="launchHuman" style="font-size:18px;font-weight:700"></div>
+        <div class="muted" id="launchLeft"></div>
+        <label for="launchIn">غيّر الميعاد (بتوقيت القاهرة)</label>
+        <div class="row"><input type="datetime-local" id="launchIn"><button class="btn sm" id="launchSave" style="flex:0 0 auto">حفظ</button></div>
+      </div>
+      <h2>ملخص</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section data-pane="orders" class="hidden">
+      <h2>الأوردرات</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="orderFilter"><option value="">كل الأوردرات</option><option value="open">المفتوحة</option><option value="done">المنتهية</option></select>
+        <button class="btn line sm" id="ordersRefresh" style="flex:0 0 auto">تحديث</button>
+      </div>
+      <div id="orders"></div>
+    </section>
+
+    <section data-pane="signups" class="hidden">
+      <h2>المسجلين <span class="pill" id="signCount">0</span></h2>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn" id="copyNums">انسخ كل الأرقام</button>
+        <button class="btn line" id="copyCsv">انسخ CSV</button>
+      </div>
+      <div class="card" id="signups"></div>
+    </section>
+
+    <section data-pane="products" class="hidden">
+      <h2>المنتجات</h2>
+      <button class="btn" id="addProduct" style="width:100%">+ منتج جديد</button>
+      <div class="card" id="products"></div>
+    </section>
+
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="home" aria-selected="true">الرئيسية</button>
+    <button data-tab="orders" aria-selected="false">أوردرات <span class="pill" id="newPill">0</span></button>
+    <button data-tab="signups" aria-selected="false">مسجلين</button>
+    <button data-tab="products" aria-selected="false">منتجات</button>
+  </nav>
+
+  <div class="sheet hidden" id="sheet">
+    <h2 id="sheetTitle">منتج</h2>
+    <form id="pform">
+      <label>الاسم</label><input id="p_name" required maxlength="80">
+      <label>سطر صغير (مثلاً DROP 01)</label><input id="p_sub" maxlength="60">
+      <label>السعر بالجنيه</label><input id="p_price" type="number" inputmode="numeric" min="1" required>
+      <label>المقاسات (بينهم فاصلة)</label><input id="p_sizes" dir="ltr" placeholder="S,M,L,XL" required>
+      <label>الوصف</label><textarea id="p_desc"></textarea>
+      <label>التفاصيل (سطر لكل نقطة)</label><textarea id="p_det"></textarea>
+      <label>الصور</label>
+      <div class="ph" id="p_imgs"></div>
+      <input type="file" id="p_file" accept="image/*" multiple>
+      <p class="muted" id="upMsg"></p>
+      <label class="inline" style="margin-top:14px"><input type="checkbox" id="p_active" style="width:auto"> ظاهر في المتجر</label>
+      <p class="err" id="pErr"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="submit" id="pSave">حفظ</button>
+        <button class="btn line" type="button" id="pCancel">إلغاء</button>
+      </div>
+      <button class="btn red" type="button" id="pDelete" style="width:100%;margin-top:18px">حذف المنتج</button>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
