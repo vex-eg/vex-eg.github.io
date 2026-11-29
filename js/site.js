@@ -93,25 +93,16 @@
   function tick() {
     const left = state.target - (Date.now() + state.offset);
 
+    const note = $('[data-live-note]');
+    if (note) {
+      note.hidden = left > 0;
+      note.textContent = 'Opening any moment.';
+    }
     if (left <= 0) {
-      const grid = $('[data-count-grid]');
-      const note = $('[data-live-note]');
-      const label = $('.count__label');
-      const word = $('.display > span');
-      if (grid) grid.hidden = true;
-      if (label) label.hidden = true;
-      if (note) {
-        note.hidden = false;
-        note.textContent = "We're open.";
-      }
-      if (word && !word.dataset.live) {
-        word.dataset.live = 'true';
-        word.textContent = t('live_word') || word.textContent;
-      }
-      if (state.timer) {
-        clearInterval(state.timer);
-        state.timer = null;
-      }
+      ['[data-days]', '[data-hours]', '[data-minutes]', '[data-seconds]'].forEach((sel) => {
+        const el = $(sel);
+        if (el) el.textContent = '00';
+      });
       return;
     }
 
@@ -133,14 +124,13 @@
 
     const stamp = $('[data-stamp-date]');
     if (stamp) {
-      const d = new Date(state.target);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      stamp.textContent = `${dd}.${mm}.${String(d.getFullYear()).slice(2)}`;
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: '2-digit' }).formatToParts(new Date(state.target));
+      const g = (k) => (parts.find((p) => p.type === k) || {}).value;
+      stamp.textContent = `${g('day')}.${g('month')}.${g('year')}`;
     }
 
     tick();
-    state.timer = setInterval(tick, 1000);
+    if (!state.timer) state.timer = setInterval(tick, 1000);
   }
 
   /* -------------------------------- signup ------------------------------- */
@@ -212,4 +202,19 @@
   applyContent();
   startCountdown();
   setupForm();
+
+  /* the launch date comes from the admin setting; the baked date above is the fallback */
+  fetch(SB_URL + '/rest/v1/rpc/shop_state', {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: '{}'
+  })
+    .then((r) => r.json())
+    .then((s) => {
+      if (!s || !Number.isFinite(Date.parse(s.launch_at))) return;
+      state.site.launch_at = s.launch_at;
+      if (Number.isFinite(Date.parse(s.now))) state.site.server_now = s.now;
+      startCountdown();
+    })
+    .catch(() => {});
 })();
